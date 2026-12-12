@@ -8,9 +8,10 @@ import io.gatling.javaapi.http.*;
 
 public class ShopSimulation extends Simulation {
 
-  // Load VU count from system properties
+  // Load shape from system properties: -DusersPerSec=2 -Dduration=60
   // Reference: https://docs.gatling.io/guides/passing-parameters/
-  private static final int vu = Integer.getInteger("vu", 1);
+  private static final int USERS_PER_SEC = Integer.getInteger("usersPerSec", 1);
+  private static final int DURATION_SEC = Integer.getInteger("duration", 30);
 
   // Define HTTP configuration
   // Reference: https://docs.gatling.io/reference/script/protocols/http/protocol/
@@ -41,6 +42,8 @@ public class ShopSimulation extends Simulation {
   // Define injection profile and execute the test
   // Reference: https://docs.gatling.io/reference/script/core/injection/
   {
-    setUp(scenario.injectOpen(atOnceUsers(vu))).assertions(assertion).protocols(httpProtocol);
+    setUp(scenario.injectOpen(constantUsersPerSec(USERS_PER_SEC).during(DURATION_SEC)))
+        .assertions(assertion)
+        .protocols(httpProtocol);
   }
 }
