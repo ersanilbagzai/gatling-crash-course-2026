@@ -25,9 +25,10 @@ public class ShopSimulation extends Simulation {
       .exec(http("Session").get("/session").check(status().is(200)))
       .pause(1, 3)
       .exec(http("Search products").get("/products").queryParam("search", "bag")
-          .check(status().is(200)))
+          .check(status().is(200))
+          .check(jsonPath("$.products[0].id").saveAs("productId")))
       .pause(1, 3)
-      .exec(http("Get product").get("/products/0").check(status().is(200)));
+      .exec(http("Get product").get("/products/#{productId}").check(status().is(200)));
 
   // Define assertions
   // Reference: https://docs.gatling.io/reference/script/core/assertions/
