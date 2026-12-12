@@ -19,12 +19,16 @@ public class ShopSimulation extends Simulation {
       .userAgentHeader(
           "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/134.0.0.0 Safari/537.36");
 
+  // Test data: src/test/resources/data/search.csv, one row per feed
+  private static final FeederBuilder<String> searchFeeder = csv("data/search.csv").circular();
+
   // Define scenario
   // Reference: https://docs.gatling.io/reference/script/core/scenario/
   private static final ScenarioBuilder scenario = scenario("Scenario")
       .exec(http("Session").get("/session").check(status().is(200)))
       .pause(1, 3)
-      .exec(http("Search products").get("/products").queryParam("search", "bag")
+      .feed(searchFeeder)
+      .exec(http("Search products").get("/products").queryParam("search", "#{term}")
           .check(status().is(200))
           .check(jsonPath("$.products[0].id").saveAs("productId")))
       .pause(1, 3)
