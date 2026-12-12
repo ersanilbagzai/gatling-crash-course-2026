@@ -38,12 +38,14 @@ public class ShopSimulation extends Simulation {
   // Define assertions
   // Reference: https://docs.gatling.io/reference/script/core/assertions/
   private static final Assertion assertion = global().failedRequests().count().lt(1L);
+  // p95 of ALL response times (OK and KO), in milliseconds: baseline 729 + headroom
+  private static final Assertion p95Assertion = global().responseTime().percentile(95.0).lt(800);
 
   // Define injection profile and execute the test
   // Reference: https://docs.gatling.io/reference/script/core/injection/
   {
     setUp(scenario.injectOpen(constantUsersPerSec(USERS_PER_SEC).during(DURATION_SEC)))
-        .assertions(assertion)
+        .assertions(assertion, p95Assertion)
         .protocols(httpProtocol);
   }
 }
