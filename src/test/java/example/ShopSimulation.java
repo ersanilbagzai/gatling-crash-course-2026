@@ -21,7 +21,13 @@ public class ShopSimulation extends Simulation {
 
   // Define scenario
   // Reference: https://docs.gatling.io/reference/script/core/scenario/
-  private static final ScenarioBuilder scenario = scenario("Scenario").exec(http("Session").get("/session"));
+  private static final ScenarioBuilder scenario = scenario("Scenario")
+      .exec(http("Session").get("/session").check(status().is(200)))
+      .pause(1, 3)
+      .exec(http("Search products").get("/products").queryParam("search", "bag")
+          .check(status().is(200)))
+      .pause(1, 3)
+      .exec(http("Get product").get("/products/0").check(status().is(200)));
 
   // Define assertions
   // Reference: https://docs.gatling.io/reference/script/core/assertions/
