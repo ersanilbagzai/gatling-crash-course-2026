@@ -21,7 +21,10 @@ public class BasicSimulation extends Simulation {
 
   // Define scenario
   // Reference: https://docs.gatling.io/reference/script/core/scenario/
-  private static final ScenarioBuilder scenario = scenario("Scenario").exec(http("Session").get("/session"));
+  private static final ScenarioBuilder scenario = scenario("Scenario")
+      .exec(http("Session").get("/session")
+          .check(status().is(200))
+          .check(jsonPath("$.sessionId").exists()));
 
   // Define assertions
   // Reference: https://docs.gatling.io/reference/script/core/assertions/
