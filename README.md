@@ -3,6 +3,8 @@
 Code for the video. Gatling **3.16.1**, Java DSL, Maven wrapper, JDK 21 (11–25 work).
 Based on Gatling's official demo [`gatling/gatling-maven-plugin-demo-java`](https://github.com/gatling/gatling-maven-plugin-demo-java) at commit `86b2a92`.
 
+**Cheat sheet:** every command and code pattern from the video on two pages: [docs/gatling_cheat_sheet.pdf](docs/gatling_cheat_sheet.pdf)
+
 ## Checkpoints (git tags)
 
 | Tag | Chapter | What changed |
